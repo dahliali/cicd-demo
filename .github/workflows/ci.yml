@@ -1,0 +1,17 @@
+name: Check homepage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-homepage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the repository
+        uses: actions/checkout@v6
+
+      - name: Check the page title
+        run: grep -F '<title>Nature Explorer</title>' index.html
